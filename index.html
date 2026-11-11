@@ -116,6 +116,10 @@ section.alt{background:var(--mist)}
 .two{display:grid;grid-template-columns:1.35fr 1fr;gap:0 56px}
 .card{padding:28px 0 0;border-top:2px solid var(--ink)}
 .card h3{margin-bottom:12px}
+.ico{flex:none;width:28px;height:28px;fill:none;stroke:var(--accent-dark);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3,.metier h4{display:flex;gap:12px;align-items:flex-start}
+.card h3 .ico{width:32px;height:32px;margin-top:-1px}
+.metier h4 .ico{margin-top:-2px}
 .card p:last-child{margin-bottom:0}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
 .compare div{border-radius:12px;padding:18px 20px 10px}
@@ -128,6 +132,7 @@ section.alt{background:var(--mist)}
 .compare li{counter-increment:pas;position:relative;padding-left:1.7em;margin-bottom:10px;font-size:1.05rem;line-height:1.45}
 .compare li::before{content:counter(pas) ".";position:absolute;left:0;font-weight:700;font-variant-numeric:tabular-nums}
 .sub-title{margin:72px 0 22px;font-size:1.6rem}
+.sub-intro{margin:-8px 0 26px;max-width:60ch}
 .metiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
 .metier{border-top:1px solid var(--line-strong);padding:20px 0 12px}
 .metier h4{margin:0 0 8px;font-size:1.2rem;line-height:1.25;letter-spacing:0}
@@ -158,7 +163,8 @@ section.alt{background:var(--mist)}
 .amount small{display:block;font-size:1.1rem;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:10px}
 .subs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .sub-card{background:var(--paper);border:1px solid var(--line-strong);border-radius:14px;padding:26px 28px 16px}
-.sub-card h3{margin-bottom:6px}
+.sub-card h3{margin-bottom:4px}
+.sub-card .what{font-size:1.1rem;line-height:1.45;margin:0 0 14px;color:var(--muted)}
 .sub-card .per{font-size:2rem;font-weight:700;line-height:1.1;margin:0 0 12px;font-variant-numeric:tabular-nums}
 .sub-card .per small{font-size:1rem;font-weight:400;color:var(--muted)}
 .sub-card ul{margin:0 0 10px;padding:0 0 0 1.1em;font-size:1.05rem}
@@ -236,6 +242,7 @@ footer .legal-links{margin-top:18px;font-size:1.05rem}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-matin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-commercial" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol><symbol id="i-nego" viewBox="0 0 24 24"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-finance" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.5 4.5 0 1 0 0 6.8M7 11h6M7 13.5h6"/></symbol><symbol id="i-compta" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-marketing" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l8 4V5L7 9H4a1 1 0 0 0-1 1zM18.5 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol><symbol id="i-offre" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-logistique" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6.5" cy="17.5" r="2" fill="var(--mist)"/><circle cx="17.5" cy="17.5" r="2" fill="var(--mist)"/></symbol><symbol id="i-reporting" viewBox="0 0 24 24"><path d="M3 21h18M7 17v-5M12 17V6M17 17v-8"/></symbol><symbol id="i-rh" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14.5a5 5 0 0 1 4 5.5"/></symbol><symbol id="i-cr" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--mist)"/><path d="M9 11h6M9 15h6"/></symbol><symbol id="i-clients" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></symbol></defs></svg>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="top">
@@ -327,8 +334,8 @@ footer .legal-links{margin-top:18px;font-size:1.05rem}
       <p class="intro">Le jour&nbsp;1, nous choisissons ensemble les casquettes où vous perdez le plus de temps. Deux exemples, puis le reste de l’entreprise.</p>
       <div class="two">
         <div class="card">
-          <h3>Vos courriers, corrigés sans copier-coller</h3>
-          <p>Vous écrivez votre courrier. L’assistant le corrige directement, sans que vous changiez d’outil.</p>
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Vos courriers, corrigés sans copier-coller</h3>
+          <p>Vous dictez ou vous écrivez votre courrier. L’assistant le corrige directement, sans que vous changiez d’outil.</p>
           <div class="compare">
             <div class="before">
               <h4>Aujourd’hui</h4>
@@ -342,16 +349,16 @@ footer .legal-links{margin-top:18px;font-size:1.05rem}
             <div class="after">
               <h4>Avec l’assistant</h4>
               <ul>
-                <li>Vous tapez la lettre</li>
+                <li>Vous dictez la lettre</li>
                 <li>Elle est corrigée</li>
-                <li>Vous l’envoyez</li>
+                <li>Elle est envoyée avec votre accord</li>
               </ul>
             </div>
           </div>
         </div>
         <div class="card">
-          <h3>Votre matin, préparé</h3>
-          <p>Chaque matin, il vous dit quels mails comptent et ce que contient votre agenda. Il prépare les réponses.</p>
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-matin"/></svg>Votre matin, préparé</h3>
+          <p>Chaque matin, votre tableau de bord vous attend&nbsp;: les mails qui comptent, vos rendez-vous, les clients à relancer, les paiements en retard. L’assistant a préparé les réponses et les relances.</p>
           <p>Vous relisez et vous validez&nbsp;: c’est vous qui décidez, il n’envoie rien sans votre accord.</p>
         </div>
       </div>
@@ -359,51 +366,51 @@ footer .legal-links{margin-top:18px;font-size:1.05rem}
       <h3 class="sub-title">Et dans toute l’entreprise</h3>
       <div class="metiers">
         <div class="metier">
-          <h4>Commercial</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-commercial"/></svg>Commercial</h4>
           <p>Un client demande un prix&nbsp;: le devis est prêt. Relances de prospects, fiche avant chaque rendez-vous. Vous relisez, vous envoyez.</p>
         </div>
         <div class="metier">
-          <h4>Négociation et appels d’offres</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-nego"/></svg>Négociation et appels d’offres</h4>
           <p>L’assistant lit le cahier des charges et prépare un premier jet avec vos références. Avant un rendez-vous difficile&nbsp;: vos arguments et vos points de repli.</p>
         </div>
         <div class="metier">
-          <h4>Finance</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-finance"/></svg>Finance</h4>
           <p>Relances de factures impayées prêtes à valider, tableau de suivi à jour, une vue claire de ce qui doit rentrer.</p>
         </div>
         <div class="metier">
-          <h4>Comptabilité</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-compta"/></svg>Comptabilité</h4>
           <p>Pièces nommées et classées pour votre comptable, factures repérées dans vos mails, réponses préparées à ses questions. Votre comptable garde son rôle.</p>
         </div>
         <div class="metier">
-          <h4>Marketing et communication</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-marketing"/></svg>Marketing et communication</h4>
           <p>Posts, newsletters et communiqués dans votre ton, idées de sujets, calendrier de publication. Vous relisez, vous publiez.</p>
         </div>
         <div class="metier">
-          <h4>Site internet</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-site"/></svg>Site internet</h4>
           <p>Pages et textes de votre site rédigés et mis à jour, sans repasser par un prestataire à chaque modification.</p>
         </div>
         <div class="metier">
-          <h4>Offre et produits</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-offre"/></svg>Offre et produits</h4>
           <p>Plaquette, fiches produits, argumentaire et réponses aux questions fréquentes, écrits de façon homogène, en plusieurs langues si besoin.</p>
         </div>
         <div class="metier">
-          <h4>Logistique</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-logistique"/></svg>Logistique</h4>
           <p>Suivi des commandes et des livraisons, relances fournisseurs, plannings&nbsp;: moins d’appels pour savoir où en est une commande.</p>
         </div>
         <div class="metier">
-          <h4>Reporting</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-reporting"/></svg>Reporting</h4>
           <p>Chaque lundi, une page&nbsp;: vos chiffres clés, ce qui bouge, ce qui demande votre décision. Il lit vos fichiers et vos outils actuels.</p>
         </div>
         <div class="metier">
-          <h4>Ressources humaines</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-rh"/></svg>Ressources humaines</h4>
           <p>Offres d’emploi, réponses aux candidats, trames d’entretien, notes internes, réponses aux questions courantes du personnel. Les décisions restent les vôtres.</p>
         </div>
         <div class="metier">
-          <h4>Comptes rendus de réunion</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-cr"/></svg>Comptes rendus de réunion</h4>
           <p>À partir de vos notes ou d’un enregistrement&nbsp;: le compte rendu, la liste de ce que chacun doit faire, puis les relances. Si vous enregistrez, vous prévenez les participants.</p>
         </div>
         <div class="metier">
-          <h4>Clients et réclamations</h4>
+          <h4><svg class="ico" aria-hidden="true"><use href="#i-clients"/></svg>Clients et réclamations</h4>
           <p>Réponses calmes et précises, historique du dossier retrouvé, suivi jusqu’à la résolution. Avis en ligne et questions fréquentes compris.</p>
         </div>
       </div>
@@ -462,9 +469,11 @@ footer .legal-links{margin-top:18px;font-size:1.05rem}
         </div>
       </div>
       <h3 class="sub-title">Après les 30&nbsp;jours, si vous le souhaitez</h3>
+      <p class="sub-intro">Sans abonnement, l’assistant reste installé chez vous et il vous appartient. Avec un abonnement, vous n’avez plus à vous en occuper.</p>
       <div class="subs">
         <div class="sub-card">
           <h3>Essentiel</h3>
+          <p class="what">Je le garde en état de marche.</p>
           <p class="per">190&nbsp;€&nbsp;HT <small>par mois</small></p>
           <ul>
             <li>Hébergement en France</li>
@@ -474,6 +483,7 @@ footer .legal-links{margin-top:18px;font-size:1.05rem}
         </div>
         <div class="sub-card">
           <h3>Suivi</h3>
+          <p class="what">Je le garde en état de marche et je l’ajuste avec vous chaque mois.</p>
           <p class="per">290&nbsp;€&nbsp;HT <small>par mois</small></p>
           <ul>
             <li>Tout l’Essentiel</li>

@@ -21,104 +21,175 @@
   --paper:#ffffff;
   --mist:#eef2f5;
   --line:#d3dbe2;
+  --line-strong:#bcc7d0;
   --accent:#b84a0e;
   --accent-dark:#963c08;
   --accent-soft:#fdeee3;
+  --warm-muted:#6a4a38;
+  --ease:cubic-bezier(.16,1,.3,1);
   --font:"Atkinson Hyperlegible","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1.25rem;line-height:1.6;-webkit-text-size-adjust:100%}
-a{color:var(--accent-dark)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1.25rem;line-height:1.6;-webkit-text-size-adjust:100%;accent-color:var(--accent);caret-color:var(--accent)}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent-dark);text-underline-offset:.2em;text-decoration-thickness:.07em}
+a:hover{text-decoration-thickness:.14em}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:6px;z-index:10}
 .skip:focus{left:8px}
 
-header.top{padding:22px 0;border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.top{padding:20px 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand img{height:54px;width:auto;display:block}
-.brand small{font-weight:700;font-size:.95rem;color:var(--muted);border-left:2px solid var(--line);padding-left:12px}
-.top-link{font-size:1.05rem}
+.brand small{font-weight:700;font-size:.95rem;color:var(--muted);border-left:1px solid var(--line-strong);padding-left:12px;white-space:nowrap}
+.top-link{font-size:1.05rem;font-weight:700;white-space:nowrap}
 
-h1,h2,h3{line-height:1.15;margin:0;font-weight:700;letter-spacing:-.015em}
-h1{font-size:clamp(2.2rem,5.6vw,3.7rem)}
-h2{font-size:clamp(1.75rem,3.8vw,2.45rem)}
-h3{font-size:1.35rem;letter-spacing:-.005em;line-height:1.25}
-p{margin:0 0 1em;max-width:62ch}
+h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.6vw,3.9rem);line-height:1.06;letter-spacing:-.025em}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem);letter-spacing:-.02em}
+h3{font-size:1.4rem;letter-spacing:-.005em;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+li{text-wrap:pretty}
 
-.btn{display:inline-block;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:1.2rem;padding:16px 28px;border-radius:10px;text-decoration:none;min-height:56px}
+.btn{display:inline-flex;align-items:center;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:1.2rem;line-height:1.2;padding:16px 28px;border-radius:10px;text-decoration:none;min-height:56px;transition:background-color .2s var(--ease),transform .2s var(--ease)}
 .btn:hover{background:var(--accent-dark)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.btn-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn:active{transform:translateY(1px)}
+.more{font-weight:700;font-size:1.15rem;color:var(--ink);display:inline-flex;align-items:center;min-height:56px}
+.more:hover{color:var(--accent-dark)}
+.btn-row{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center}
 .small{font-size:1.05rem;color:var(--muted)}
 
-.hero{padding:56px 0 72px}
-.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.hero h1{margin-bottom:22px}
-.hero .lead{font-size:1.4rem;line-height:1.5;margin-bottom:30px;max-width:34ch}
+.hero{padding:72px 0 96px}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{margin-bottom:24px}
+.hero .lead{font-size:1.45rem;line-height:1.5;margin-bottom:32px;max-width:34ch}
 .hero .btn-row{margin-bottom:14px}
 
-.phone{background:var(--ink);color:#fff;border-radius:20px;padding:26px 24px 24px;max-width:440px;justify-self:end;width:100%}
-.phone .tag{display:inline-block;font-size:.95rem;background:#33424f;color:#e6ebef;padding:3px 10px;border-radius:99px;margin-bottom:14px}
-.phone .hour{font-size:1rem;color:#b9c4cd;margin:0 0 4px}
-.phone .hello{font-size:1.35rem;font-weight:700;margin:0 0 16px}
+.phone{background:var(--ink);color:#fff;border-radius:22px;padding:26px 26px 26px;max-width:440px;justify-self:end;width:100%;box-shadow:0 34px 60px -34px rgba(27,39,51,.6),0 12px 22px -14px rgba(27,39,51,.35)}
+.phone .tag{float:right;font-size:.95rem;color:#b9c4cd}
+.phone .hour{font-size:1rem;color:#b9c4cd;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.phone .hello{font-size:1.4rem;font-weight:700;margin:0 0 16px}
 .phone ul{list-style:none;margin:0 0 20px;padding:0}
-.phone li{padding:12px 0;border-top:1px solid #33424f;font-size:1.1rem;line-height:1.45}
-.phone li strong{display:block}
-.phone .draft{background:#26343f;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:1.05rem;line-height:1.5}
-.phone .actions{display:flex;gap:10px;flex-wrap:wrap}
-.phone .fake{font:inherit;font-weight:700;font-size:1.05rem;padding:10px 18px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:default}
-.phone .fake.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #6d7c89}
+.phone li{padding:13px 0;border-top:1px solid #33424f;font-size:1.1rem;line-height:1.45;color:#dde4ea}
+.phone li strong{display:block;color:#fff}
+.phone .draft{background:#26343f;border-radius:12px;padding:14px 16px;font-size:1.05rem;line-height:1.5}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
+  .phone li,.phone .draft{animation:arrive .8s var(--ease) backwards}
+  .phone li:nth-child(1){animation-delay:.35s}
+  .phone li:nth-child(2){animation-delay:.75s}
+  .phone li:nth-child(3){animation-delay:1.15s}
+  .phone .draft{animation-delay:1.7s}
+}
 
-section{padding:72px 0}
+section{padding:96px 0}
 section.alt{background:var(--mist)}
-.section-head{margin-bottom:36px;max-width:34ch}
+.section-head{margin-bottom:28px}
+.section-head h2{max-width:24ch}
+.intro{font-size:1.3rem;margin-bottom:40px;max-width:58ch}
 
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px 28px}
-section.alt .card{border-color:transparent}
+/* Pourquoi : bande pleine largeur, image et texte côte à côte */
+.band-warm{background:var(--accent-soft)}
+.why{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.why-fig{margin:0}
+.why-fig img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 30px 50px -34px rgba(106,74,56,.7)}
+.why-fig figcaption{font-size:.9rem;line-height:1.45;color:var(--warm-muted);margin-top:10px}
+.why h2{margin-bottom:18px}
+.why p{font-size:1.25rem;line-height:1.55}
+.why .note{font-size:1.05rem;color:var(--warm-muted);margin:0}
+.why .friday{font-weight:700;font-size:1.35rem;margin:22px 0 0}
+
+/* Études : lignes sourcées plutôt que cartes */
+.stats{margin:0 0 40px;border-top:2px solid var(--ink)}
+.stat{display:grid;grid-template-columns:19rem 1fr;column-gap:40px;padding:26px 0 22px;border-bottom:1px solid var(--line)}
+.stat .num{grid-row:1/span 2;font-size:clamp(2rem,4.2vw,2.7rem);font-weight:700;line-height:1;letter-spacing:-.02em;margin:0;color:var(--accent-dark);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat .num small{display:block;font-size:1.05rem;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px}
+.stat p{font-size:1.1rem;line-height:1.5;margin:0 0 6px;max-width:58ch}
+.stat .src{font-size:.95rem;color:var(--muted);margin:0}
+.takeaway{font-size:1.4rem;line-height:1.5;max-width:52ch;margin-bottom:12px}
+
+/* Usages : deux exemples à plat, puis un index des métiers */
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:0 56px}
+.card{padding:28px 0 0;border-top:2px solid var(--ink)}
 .card h3{margin-bottom:12px}
 .card p:last-child{margin-bottom:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.compare div{border-radius:12px;padding:18px 20px 10px}
+.compare .before{box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--muted)}
+.compare .after{background:var(--paper)}
+.compare h4{margin:0 0 12px;font-size:1.05rem;letter-spacing:0}
+.compare .before h4{color:var(--ink)}
+.compare .after h4{color:var(--accent-dark)}
+.compare ul{margin:0;padding:0;list-style:none;counter-reset:pas}
+.compare li{counter-increment:pas;position:relative;padding-left:1.7em;margin-bottom:10px;font-size:1.05rem;line-height:1.45}
+.compare li::before{content:counter(pas) ".";position:absolute;left:0;font-weight:700;font-variant-numeric:tabular-nums}
+.sub-title{margin:72px 0 22px;font-size:1.6rem}
+.metiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.metier{border-top:1px solid var(--line-strong);padding:20px 0 12px}
+.metier h4{margin:0 0 8px;font-size:1.2rem;line-height:1.25;letter-spacing:0}
+.metier p{font-size:1.05rem;line-height:1.5;margin-bottom:.6em}
+.after-metiers{margin:20px 0 0;padding-top:20px;border-top:1px solid var(--line-strong);max-width:none}
 
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
-.compare div{border-radius:10px;padding:18px 18px 8px}
-.compare .before{background:var(--mist)}
-section.alt .compare .before{background:#e1e7ec}
-.compare .after{background:var(--accent-soft)}
-.compare h4{margin:0 0 10px;font-size:1.05rem}
-.compare ul{margin:0;padding:0 0 0 1.1em}
-.compare li{margin-bottom:10px;font-size:1.05rem;line-height:1.45}
+/* Déroulement : une frise, trois repères */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;border-top:2px solid var(--ink);margin-top:44px}
+.day{position:relative;padding:30px 0 0}
+.day::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--paper)}
+.day h3{margin-bottom:10px}
+.day p{font-size:1.15rem;margin-bottom:0}
 
-.why{background:var(--accent-soft);border-radius:18px;padding:40px 36px}
-.why-fig{margin:0 0 32px}
-.why-fig img{width:100%;height:auto;display:block;border-radius:16px}
-.why-fig figcaption{font-size:.95rem;color:var(--muted);margin-top:8px;text-align:right}
-.why h2{margin-bottom:16px;max-width:24ch}
-.why p{font-size:1.3rem;line-height:1.55;max-width:50ch}
-.why-text h2{max-width:26ch}
-.why .note{font-size:1.05rem;color:var(--muted);margin:0}
+/* Garantie : bande pleine largeur */
+.band-ink{background:var(--ink);color:#fff}
+.band-ink ::selection{background:#fff;color:var(--ink)}
+.promise h2{margin-bottom:20px;max-width:22ch;font-size:clamp(2rem,4.6vw,3.1rem)}
+.promise p{max-width:58ch;font-size:1.3rem;line-height:1.55}
+.limits{margin:36px 0 0;padding:28px 0 0;border-top:1px solid #3a4956;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 48px}
+.limits li{padding-left:30px;position:relative;font-size:1.1rem;line-height:1.5;color:#dde4ea}
+.limits li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid #f2a77a;border-bottom:3px solid #f2a77a;transform:rotate(-45deg)}
+.promise .sub{margin:32px 0 0;font-weight:700;font-size:1.15rem;color:#fff}
 
+/* Prix */
+.price{display:grid;grid-template-columns:auto 1fr;gap:20px 56px;align-items:center;padding:32px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.price p:last-child{margin-bottom:0}
+.amount{font-size:clamp(2.6rem,6vw,4rem);font-weight:700;line-height:1;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.amount small{display:block;font-size:1.1rem;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:10px}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sub-card{background:var(--paper);border:1px solid var(--line-strong);border-radius:14px;padding:26px 28px 16px}
+.sub-card h3{margin-bottom:6px}
+.sub-card .per{font-size:2rem;font-weight:700;line-height:1.1;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.sub-card .per small{font-size:1rem;font-weight:400;color:var(--muted)}
+.sub-card ul{margin:0 0 10px;padding:0 0 0 1.1em;font-size:1.05rem}
+.sub-card li{margin-bottom:6px}
+.sub-card li::marker{color:var(--accent)}
+.sub-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:22px}
+.sub-notes p{margin:0;padding:0 28px 0 0}
+.sub-notes strong{color:var(--ink)}
 
-.why .friday{font-weight:700;margin:18px 0 0}
-.section-head.wide{max-width:none}
-.intro{font-size:1.25rem;margin-bottom:32px;max-width:60ch}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
-.stat{border:1px solid var(--line);border-radius:14px;padding:26px 24px 14px;background:var(--paper)}
-.stat .num{font-size:clamp(2rem,4.4vw,2.8rem);font-weight:700;line-height:1;letter-spacing:-.02em;margin:0 0 14px;color:var(--accent-dark)}
-.stat .num small{display:block;font-size:1.05rem;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:6px}
-.stat p{font-size:1.05rem;line-height:1.5}
-.stat .src{font-size:.95rem;color:var(--muted)}
-.takeaway{font-size:1.35rem;line-height:1.5;max-width:52ch;margin-bottom:12px}
-.sub-title{margin:44px 0 20px;font-size:1.6rem}
-.metiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.metier{background:var(--paper);border-radius:14px;padding:22px 22px 10px;border-top:5px solid var(--accent)}
-.metier h4{margin:0 0 8px;font-size:1.2rem;line-height:1.25}
-.metier p{font-size:1.05rem;line-height:1.5}
-.after-metiers{margin-top:22px}
+.who p{font-size:1.3rem;line-height:1.55;max-width:46ch}
+.who p.small{font-size:1.05rem}
+.who-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.who-grid h2{margin-bottom:18px}
+.who-photo{width:100%;max-width:340px;height:auto;border-radius:18px;display:block;box-shadow:0 30px 50px -34px rgba(27,39,51,.6)}
+
+/* Questions : liste à filets */
+details{max-width:820px;border-top:1px solid var(--line-strong)}
+details:last-of-type{border-bottom:1px solid var(--line-strong)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:1.2rem;line-height:1.3;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:60px;transition:color .2s var(--ease)}
+summary:hover{color:var(--accent-dark)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--accent-dark),var(--accent-dark)) center/100% 3px no-repeat,linear-gradient(var(--accent-dark),var(--accent-dark)) center/3px 100% no-repeat;transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;max-width:60ch}
+
+.final{padding:112px 0}
+.final h2{margin-bottom:28px;max-width:18ch;font-size:clamp(2rem,4.6vw,3.1rem)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;font-size:1rem;color:var(--muted)}
+footer p{max-width:none;margin:0 0 8px}
+footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:22px}
 footer .sources{font-size:.95rem;margin-top:14px}
 footer .foot-id{display:flex;gap:20px;align-items:center;margin:0 0 18px}
 footer .foot-id img{height:54px;width:auto}
@@ -126,64 +197,41 @@ footer .foot-id p{margin:0}
 footer .of{display:flex;gap:20px;align-items:center;margin:0 0 8px}
 footer .of img{height:64px;width:auto;flex:none}
 footer .of p{margin:0}
-@media (max-width:640px){footer .of{flex-direction:column;align-items:flex-start}}
 footer .legal-links{margin-top:18px;font-size:1.05rem}
-footer a{color:var(--accent-dark)}
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.day{border-top:6px solid var(--accent);background:var(--mist);padding:24px 26px 12px;border-radius:0 0 14px 14px}
-.day h3{margin-bottom:10px}
 
-.promise{background:var(--ink);color:#fff;border-radius:18px;padding:44px 40px}
-.promise h2{margin-bottom:18px;max-width:22ch}
-.promise p{max-width:58ch}
-.limits{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
-.limits li{padding-left:28px;position:relative;font-size:1.1rem;line-height:1.5;color:#dde4ea}
-.limits li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid #f2a77a;border-bottom:3px solid #f2a77a;transform:rotate(-45deg)}
-.promise .sub{margin-top:26px;font-weight:700;font-size:1.1rem;color:#fff}
-
-.price{display:grid;grid-template-columns:auto 1fr;gap:20px 44px;align-items:center}
-.amount{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;line-height:1;letter-spacing:-.02em}
-.amount small{display:block;font-size:1.1rem;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px}
-.launch{margin-top:20px;padding:16px 20px;border-left:6px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;font-size:1.1rem;max-width:62ch}
-.launch p{margin:0;max-width:none}
-
-.subs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
-.sub-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 24px 14px}
-.sub-card h3{margin-bottom:6px}
-.sub-card .per{font-size:1.9rem;font-weight:700;line-height:1.1;margin:0 0 10px}
-.sub-card .per small{font-size:1rem;font-weight:400;color:var(--muted)}
-.sub-card ul{margin:0 0 10px;padding:0 0 0 1.1em;font-size:1.05rem}
-.sub-card li{margin-bottom:6px}
-
-.who p{font-size:1.3rem;line-height:1.55;max-width:46ch}
-.who p.small{font-size:1.05rem}
-.who-grid{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
-.who-grid h2{margin-bottom:18px}
-.who-photo{width:100%;max-width:340px;height:auto;border-radius:18px;display:block}
-
-details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-details[open]{border-color:var(--ink)}
-summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:1.2rem;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.7rem;line-height:1;color:var(--accent-dark);flex:none}
-details[open] summary::after{content:"–"}
-details p{padding:0 22px;margin:0 0 20px;max-width:60ch}
-
-.final h2{margin-bottom:22px;max-width:20ch}
-
-footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:1rem;color:var(--muted)}
-footer p{max-width:none;margin:0 0 8px}
-footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
-
-@media (min-width:861px) and (max-width:1020px){.metiers{grid-template-columns:repeat(2,1fr)}.days,.stats{grid-template-columns:1fr}}
+@media (max-width:1020px){
+  .metiers{grid-template-columns:repeat(2,1fr)}
+  .stat{grid-template-columns:15rem 1fr;column-gap:28px}
+  .why{grid-template-columns:1fr;gap:36px}
+  .why-text{max-width:62ch}
+}
 @media (max-width:860px){
   body{font-size:1.15rem}
-  .hero{padding:36px 0 52px}
-  .hero .grid,.two,.days,.limits,.compare,.price,.subs,.stats,.metiers,.who-grid{grid-template-columns:1fr}
+  .hero{padding:40px 0 60px}
+  .hero .grid,.two,.limits,.price,.subs,.sub-notes,.who-grid{grid-template-columns:1fr}
+  .hero .grid{gap:44px}
   .phone{justify-self:start}
-  section{padding:52px 0}
-  .promise{padding:32px 22px}
-  .why{padding:28px 22px}
+  section{padding:60px 0}
+  .final{padding:68px 0}
+  .card + .card{margin-top:44px}
+  .sub-title{margin-top:52px}
+  .days{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-top:32px;gap:0}
+  .day{padding:0 0 32px 28px}
+  .day:last-child{padding-bottom:0}
+  .day::before{left:-9px;top:.3em}
+  .price{gap:18px}
+  .sub-notes p{padding:0}
+  .who-grid{gap:32px}
+}
+@media (max-width:640px){
+  .brand img{height:46px}
+  .top-link{display:none}
+  .metiers,.compare{grid-template-columns:1fr}
+  .stat{grid-template-columns:1fr;row-gap:14px}
+  .stat .num{grid-row:auto}
+  footer .of{flex-direction:column;align-items:flex-start}
+  .btn{width:100%;justify-content:center}
+  .more{min-height:48px}
 }
 </style>
 </head>
@@ -202,44 +250,41 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
   <section class="hero" aria-labelledby="titre">
     <div class="wrap grid">
       <div>
-        <h1 id="titre">Votre assistant IA, installé chez vous en 2 jours.</h1>
-        <p class="lead">Il prépare vos courriers, vos devis, vos relances et vos comptes rendus. Je l'installe avec vous, et il fonctionne avant mon départ.</p>
+        <h1 id="titre">Votre assistant&nbsp;IA, installé chez&nbsp;vous en&nbsp;2&nbsp;jours.</h1>
+        <p class="lead">Il prépare vos courriers, vos devis, vos relances et vos comptes rendus. Je l’installe avec vous, et il fonctionne avant mon départ.</p>
         <div class="btn-row">
-          <a class="btn" href="https://calendly.com/pierre-1qet/20-min-ia-avec-pack" rel="noopener">Voir une démo de 20 minutes</a>
-          <a class="btn ghost" href="#deroulement">Voir comment ça se passe</a>
+          <a class="btn" href="https://calendly.com/pierre-1qet/20-min-ia-avec-pack" rel="noopener">Voir une démo de 20&nbsp;minutes</a>
+          <a class="more" href="#deroulement">Voir comment ça se passe</a>
         </div>
-        <p class="small">La démo dure 20 minutes : je vous pose quelques questions et je vous montre un exemple.</p>
+        <p class="small">La démo dure 20&nbsp;minutes&nbsp;: je vous pose quelques questions et je vous montre un exemple.</p>
       </div>
 
       <div class="phone" aria-label="Exemple de message de l'assistant, le matin">
         <span class="tag">Exemple</span>
-        <p class="hour">8 h 02</p>
+        <p class="hour">8&nbsp;h 02</p>
         <p class="hello">Bonjour, voici votre matin.</p>
         <ul>
-          <li><strong>3 mails à traiter aujourd'hui</strong>sur les 27 reçus cette nuit</li>
-          <li><strong>10 h : rendez-vous client</strong>Le dossier est prêt dans votre agenda</li>
+          <li><strong>3&nbsp;mails à traiter aujourd’hui</strong>sur les 27 reçus cette nuit</li>
+          <li><strong>10&nbsp;h&nbsp;: rendez-vous client</strong>Le dossier est prêt dans votre agenda</li>
+          <li><strong>2 factures en retard de paiement</strong>Les relances sont prêtes à valider</li>
         </ul>
         <div class="draft">Réponse prête pour le mail de Mme Martin. Vous la relisez, vous décidez.</div>
-        <div class="actions" aria-hidden="true">
-          <span class="fake">Envoyer</span>
-          <span class="fake alt">Modifier</span>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="pourquoi">
+  <section class="band-warm" aria-labelledby="pourquoi">
     <div class="wrap">
       <div class="why">
         <figure class="why-fig">
           <img src="assets/patron-1534.webp" srcset="assets/patron-960.webp 960w, assets/patron-1534.webp 1534w" sizes="(max-width: 860px) 100vw, 1000px" width="1534" height="1024" alt="Pierre Artru au téléphone devant son ordinateur, entouré de ses tâches : mails, devis, factures, équipe, clients, projets, planning.">
-          <figcaption>Photographie de Pierre Artru retouchée avec l'aide d'une IA : décor, logo et éléments à l'écran ajoutés.</figcaption>
+          <figcaption>Photographie de Pierre Artru retouchée avec l’aide d’une IA&nbsp;: décor, logo et éléments à l’écran ajoutés.</figcaption>
         </figure>
         <div class="why-text">
-          <h2 id="pourquoi">Il lui manque du temps pour l'essentiel.</h2>
-          <p>Commercial, financier, responsable de la communication, du service client : vous portez toutes les casquettes. Vos clients, vos équipes et votre famille passent après l'administratif. L'assistant prend ces tâches. Vous gardez les décisions.</p>
-          <p><strong>Moi, je gagne environ 2 heures par jour</strong> avec ce que je vous installe.</p>
-          <p class="note">C'est mon estimation, sur mon propre usage. Chaque métier est différent : nous regardons le vôtre pendant la démo.</p>
+          <h2 id="pourquoi">Il lui manque du temps pour l’essentiel.</h2>
+          <p>Commercial, financier, responsable de la communication, du service client&nbsp;: vous portez toutes les casquettes. Vos clients, vos équipes et votre famille passent après l’administratif. L’assistant prend ces tâches. Vous gardez les décisions.</p>
+          <p><strong>Moi, je gagne environ 2&nbsp;heures par jour</strong> avec ce que je vous installe.</p>
+          <p class="note">C’est mon estimation, sur mon propre usage. Chaque métier est différent&nbsp;: nous regardons le vôtre pendant la démo.</p>
           <p class="friday">Le vendredi soir redevient le vendredi soir.</p>
         </div>
       </div>
@@ -251,42 +296,42 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
       <div class="section-head wide">
         <h2 id="etudes">Ce que disent les études</h2>
       </div>
-      <p class="intro">Le gain de temps existe, mais il n'est pas automatique. Voici ce que mesurent des enquêtes récentes.</p>
+      <p class="intro">Le gain de temps existe, mais il n’est pas automatique. Voici ce que mesurent des enquêtes récentes.</p>
       <div class="stats">
         <div class="stat">
-          <p class="num">26 min<small>par jour</small></p>
-          <p>gagnées en moyenne par plus de 20&nbsp;000 agents de l'administration britannique, sur 3 mois, avec un assistant IA. Gains déclarés par les participants.</p>
+          <p class="num">26&nbsp;min<small>par jour</small></p>
+          <p>gagnées en moyenne par plus de 20&nbsp;000&nbsp;agents de l’administration britannique, sur 3&nbsp;mois, avec un assistant IA. Gains déclarés par les participants.</p>
           <p class="src">Gouvernement britannique, juin 2025</p>
         </div>
         <div class="stat">
-          <p class="num">40 à 60 min<small>par jour</small></p>
-          <p>économisées en moyenne par 9&nbsp;000 utilisateurs de ChatGPT Enterprise, dans une centaine d'entreprises. Enquête d'OpenAI auprès de ses clients.</p>
+          <p class="num">40 à 60&nbsp;min<small>par jour</small></p>
+          <p>économisées en moyenne par 9&nbsp;000&nbsp;utilisateurs de ChatGPT Enterprise, dans une centaine d’entreprises. Enquête d’OpenAI auprès de ses clients.</p>
           <p class="src">OpenAI, décembre 2025</p>
         </div>
         <div class="stat">
           <p class="num">17&nbsp;%<small>seulement</small></p>
-          <p>des entreprises de taille intermédiaire qui utilisent l'IA générative (77&nbsp;% d'entre elles) disent y avoir gagné du temps. 23&nbsp;% chez les utilisateurs réguliers.</p>
+          <p>des entreprises de taille intermédiaire qui utilisent l’IA générative (77&nbsp;% d’entre elles) disent y avoir gagné du temps. 23&nbsp;% chez les utilisateurs réguliers.</p>
           <p class="src">Bpifrance Le Lab, baromètre des ETI, juin 2026</p>
         </div>
       </div>
-      <p class="takeaway"><strong>Avoir l'outil ne suffit pas.</strong> Ce qui change tout, c'est qu'il soit réglé sur votre façon de travailler, puis utilisé chaque jour. C'est ce que nous faisons en 2 jours.</p>
-      <p class="small">Mes 2 heures par jour sont au-dessus de ces moyennes, parce que je m'en sers sur presque tout. Ce sont des chiffres d'études, pas une promesse : nous mesurons le vôtre.</p>
+      <p class="takeaway"><strong>Avoir l’outil ne suffit pas.</strong> Ce qui change tout, c’est qu’il soit réglé sur votre façon de travailler, puis utilisé chaque jour. C’est ce que nous faisons en 2&nbsp;jours.</p>
+      <p class="small">Mes 2&nbsp;heures par jour sont au-dessus de ces moyennes, parce que je m’en sers sur presque tout. Ce sont des chiffres d’études, pas une promesse&nbsp;: nous mesurons le vôtre.</p>
     </div>
   </section>
 
   <section class="alt" aria-labelledby="usages">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="usages">Vous portez plusieurs casquettes. L'assistant aussi.</h2>
+        <h2 id="usages">Vous portez plusieurs casquettes. L’assistant aussi.</h2>
       </div>
-      <p class="intro">Le jour 1, nous choisissons ensemble les casquettes où vous perdez le plus de temps. Deux exemples, puis le reste de l'entreprise.</p>
+      <p class="intro">Le jour&nbsp;1, nous choisissons ensemble les casquettes où vous perdez le plus de temps. Deux exemples, puis le reste de l’entreprise.</p>
       <div class="two">
         <div class="card">
           <h3>Vos courriers, corrigés sans copier-coller</h3>
-          <p>Vous écrivez votre courrier. L'assistant le corrige directement, sans que vous changiez d'outil.</p>
+          <p>Vous écrivez votre courrier. L’assistant le corrige directement, sans que vous changiez d’outil.</p>
           <div class="compare">
             <div class="before">
-              <h4>Aujourd'hui</h4>
+              <h4>Aujourd’hui</h4>
               <ul>
                 <li>Vous tapez la lettre</li>
                 <li>Vous la copiez dans un autre outil</li>
@@ -295,11 +340,11 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
               </ul>
             </div>
             <div class="after">
-              <h4>Avec l'assistant</h4>
+              <h4>Avec l’assistant</h4>
               <ul>
                 <li>Vous tapez la lettre</li>
                 <li>Elle est corrigée</li>
-                <li>Vous l'envoyez</li>
+                <li>Vous l’envoyez</li>
               </ul>
             </div>
           </div>
@@ -307,19 +352,19 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
         <div class="card">
           <h3>Votre matin, préparé</h3>
           <p>Chaque matin, il vous dit quels mails comptent et ce que contient votre agenda. Il prépare les réponses.</p>
-          <p>Vous relisez et vous validez : c'est vous qui décidez, il n'envoie rien sans votre accord.</p>
+          <p>Vous relisez et vous validez&nbsp;: c’est vous qui décidez, il n’envoie rien sans votre accord.</p>
         </div>
       </div>
 
-      <h3 class="sub-title">Et dans toute l'entreprise</h3>
+      <h3 class="sub-title">Et dans toute l’entreprise</h3>
       <div class="metiers">
         <div class="metier">
           <h4>Commercial</h4>
-          <p>Un client demande un prix : le devis est prêt. Relances de prospects, fiche avant chaque rendez-vous. Vous relisez, vous envoyez.</p>
+          <p>Un client demande un prix&nbsp;: le devis est prêt. Relances de prospects, fiche avant chaque rendez-vous. Vous relisez, vous envoyez.</p>
         </div>
         <div class="metier">
-          <h4>Négociation et appels d'offres</h4>
-          <p>L'assistant lit le cahier des charges et prépare un premier jet avec vos références. Avant un rendez-vous difficile : vos arguments et vos points de repli.</p>
+          <h4>Négociation et appels d’offres</h4>
+          <p>L’assistant lit le cahier des charges et prépare un premier jet avec vos références. Avant un rendez-vous difficile&nbsp;: vos arguments et vos points de repli.</p>
         </div>
         <div class="metier">
           <h4>Finance</h4>
@@ -343,26 +388,26 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
         </div>
         <div class="metier">
           <h4>Logistique</h4>
-          <p>Suivi des commandes et des livraisons, relances fournisseurs, plannings : moins d'appels pour savoir où en est une commande.</p>
+          <p>Suivi des commandes et des livraisons, relances fournisseurs, plannings&nbsp;: moins d’appels pour savoir où en est une commande.</p>
         </div>
         <div class="metier">
           <h4>Reporting</h4>
-          <p>Chaque lundi, une page : vos chiffres clés, ce qui bouge, ce qui demande votre décision. Il lit vos fichiers et vos outils actuels.</p>
+          <p>Chaque lundi, une page&nbsp;: vos chiffres clés, ce qui bouge, ce qui demande votre décision. Il lit vos fichiers et vos outils actuels.</p>
         </div>
         <div class="metier">
           <h4>Ressources humaines</h4>
-          <p>Offres d'emploi, réponses aux candidats, trames d'entretien, notes internes, réponses aux questions courantes du personnel. Les décisions restent les vôtres.</p>
+          <p>Offres d’emploi, réponses aux candidats, trames d’entretien, notes internes, réponses aux questions courantes du personnel. Les décisions restent les vôtres.</p>
         </div>
         <div class="metier">
           <h4>Comptes rendus de réunion</h4>
-          <p>À partir de vos notes ou d'un enregistrement : le compte rendu, la liste de ce que chacun doit faire, puis les relances. Si vous enregistrez, vous prévenez les participants.</p>
+          <p>À partir de vos notes ou d’un enregistrement&nbsp;: le compte rendu, la liste de ce que chacun doit faire, puis les relances. Si vous enregistrez, vous prévenez les participants.</p>
         </div>
         <div class="metier">
           <h4>Clients et réclamations</h4>
-          <p>Réponses calmes et précises, historique du dossier retrouvé, suivi jusqu'à la résolution. Avis en ligne et questions fréquentes compris.</p>
+          <p>Réponses calmes et précises, historique du dossier retrouvé, suivi jusqu’à la résolution. Avis en ligne et questions fréquentes compris.</p>
         </div>
       </div>
-      <p class="small after-metiers">Votre besoin n'est pas dans la liste ? Nous en parlons pendant la démo.</p>
+      <p class="small after-metiers">Votre besoin n’est pas dans la liste&nbsp;? Nous en parlons pendant la démo.</p>
     </div>
   </section>
 
@@ -373,33 +418,33 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
       </div>
       <div class="days">
         <div class="day">
-          <h3>Jour 1 : on choisit et on installe</h3>
-          <p>Nous regardons ensemble comment vous travaillez et le temps que prennent vos tâches. Nous choisissons jusqu'à 3 usages, et je les installe sur vos outils : Gmail, Gemini, ChatGPT, Claude, ce que vous utilisez déjà.</p>
+          <h3>Jour&nbsp;1&nbsp;: on choisit et on installe</h3>
+          <p>Nous regardons ensemble comment vous travaillez et le temps que prennent vos tâches. Nous choisissons jusqu’à 3&nbsp;usages, et je les installe sur vos outils&nbsp;: Gmail, Gemini, ChatGPT, Claude, ce que vous utilisez déjà.</p>
         </div>
         <div class="day">
-          <h3>Jour 2 : on règle et on teste</h3>
+          <h3>Jour&nbsp;2&nbsp;: on règle et on teste</h3>
           <p>Nous testons sur vos vrais mails, vos vrais devis, vos vrais dossiers. Vous vous en servez seul, devant moi, avant que je parte. Pas de jargon, pas de cours magistral.</p>
         </div>
         <div class="day">
-          <h3>Jour 30 : on mesure</h3>
-          <p>Nous reprenons les temps notés le jour 1 et nous comparons. Le chiffre que vous gardez est le vôtre, pas une moyenne d'étude.</p>
+          <h3>Jour&nbsp;30&nbsp;: on mesure</h3>
+          <p>Nous reprenons les temps notés le jour&nbsp;1 et nous comparons. Le chiffre que vous gardez est le vôtre, pas une moyenne d’étude.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="engagement">
+  <section class="band-ink" aria-labelledby="engagement">
     <div class="wrap">
       <div class="promise">
         <h2 id="engagement">Si ça ne marche pas, je continue sans frais.</h2>
-        <p>À la fin des 2 jours, l'assistant fait ce que nous avons décidé ensemble le premier jour. Sinon, je reviens et je continue, sans frais, jusqu'à ce que ce soit le cas.</p>
+        <p>À la fin des 2&nbsp;jours, l’assistant fait ce que nous avons décidé ensemble le premier jour. Sinon, je reviens et je continue, sans frais, jusqu’à ce que ce soit le cas.</p>
         <ul class="limits">
-          <li>Les usages, jusqu'à 3, sont écrits et signés avec vous le jour 1.</li>
-          <li>Il s'applique à vos outils actuels, avec les accès que vous me donnez.</li>
-          <li>Le suivi sans frais dure 30 jours après les 2 jours, dans la limite de 8 heures de reprise.</li>
+          <li>Les usages, jusqu’à 3, sont écrits et signés avec vous le jour&nbsp;1.</li>
+          <li>Il s’applique à vos outils actuels, avec les accès que vous me donnez.</li>
+          <li>Le suivi sans frais dure 30&nbsp;jours après les 2&nbsp;jours, dans la limite de 8&nbsp;heures de reprise.</li>
           <li>La garantie porte sur le résultat convenu, pas sur de nouveaux besoins ajoutés en route.</li>
         </ul>
-        <p class="sub">Pas de remboursement : on corrige jusqu'à ce que ça marche. Tout est écrit dans le devis que vous signez.</p>
+        <p class="sub">Pas de remboursement&nbsp;: on corrige jusqu’à ce que ça marche. Tout est écrit dans le devis que vous signez.</p>
       </div>
     </div>
   </section>
@@ -410,24 +455,17 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
         <h2 id="tarif">Le prix</h2>
       </div>
       <div class="price">
-        <div class="amount">3 500 € HT<small>pour les 2 jours</small></div>
+        <div class="amount">3&nbsp;500&nbsp;€&nbsp;HT<small>pour les 2&nbsp;jours</small></div>
         <div>
-          <p>Ce prix comprend la préparation, les 2 jours chez vous, l'installation de jusqu'à 3 usages et 30 jours de suivi avec garantie.</p>
+          <p>Ce prix comprend la préparation, les 2&nbsp;jours chez vous, l’installation de jusqu’à 3&nbsp;usages et 30&nbsp;jours de suivi avec garantie.</p>
           <p class="small">Le code et les réglages de votre assistant vous appartiennent. Prix hors taxes.</p>
         </div>
       </div>
+      <h3 class="sub-title">Après les 30&nbsp;jours, si vous le souhaitez</h3>
       <div class="subs">
         <div class="sub-card">
-          <h3>Après les 30 jours, si vous le souhaitez</h3>
-          <p class="small">Sans engagement de durée pendant les 30 jours. Ensuite, 3 mois minimum, puis mois par mois avec un mois de préavis. Paiement annuel : 10 % de remise.</p>
-        </div>
-        <div class="sub-card">
-          <h3>Vous n'avez rien à gérer</h3>
-          <p class="small">Votre assistant reste hébergé en France, à jour et surveillé. Vos données ne servent jamais à entraîner un modèle d'IA.</p>
-        </div>
-        <div class="sub-card">
           <h3>Essentiel</h3>
-          <p class="per">190 € HT <small>par mois</small></p>
+          <p class="per">190&nbsp;€&nbsp;HT <small>par mois</small></p>
           <ul>
             <li>Hébergement en France</li>
             <li>Mises à jour et surveillance</li>
@@ -436,13 +474,17 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
         </div>
         <div class="sub-card">
           <h3>Suivi</h3>
-          <p class="per">290 € HT <small>par mois</small></p>
+          <p class="per">290&nbsp;€&nbsp;HT <small>par mois</small></p>
           <ul>
-            <li>Tout l'Essentiel</li>
-            <li>Un point de 30 minutes chaque mois</li>
-            <li>1 heure d'ajustements incluse</li>
+            <li>Tout l’Essentiel</li>
+            <li>Un point de 30&nbsp;minutes chaque mois</li>
+            <li>1&nbsp;heure d’ajustements incluse</li>
           </ul>
         </div>
+      </div>
+      <div class="sub-notes">
+        <p class="small">Sans engagement de durée pendant les 30&nbsp;jours. Ensuite, 3&nbsp;mois minimum, puis mois par mois avec un mois de préavis. Paiement annuel&nbsp;: 10&nbsp;% de remise.</p>
+        <p class="small"><strong>Vous n’avez rien à gérer.</strong> Votre assistant reste hébergé en France, à jour et surveillé. Vos données ne servent jamais à entraîner un modèle d’IA.</p>
       </div>
     </div>
   </section>
@@ -453,9 +495,9 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
         <img class="who-photo" src="assets/pierre-artru-747.webp" srcset="assets/pierre-artru-480.webp 480w, assets/pierre-artru-747.webp 747w" sizes="(max-width: 860px) 70vw, 340px" width="747" height="934" alt="Pierre Artru, fondateur d'Artru Consulting">
         <div>
           <h2 id="qui">Qui vous accompagne</h2>
-          <p><strong>Pierre Artru</strong>, fondateur d'Artru Consulting, près de Lyon.</p>
-          <p>Pendant plus de 20 ans, j'ai dirigé des agences et des équipes. Je sais ce qu'est une journée de patron : je ne vous parlerai pas comme un informaticien.</p>
-          <p>Ce que je vous installe, je m'en sers moi-même chaque jour. C'est de là que viennent mes « environ 2 heures ».</p>
+          <p><strong>Pierre Artru</strong>, fondateur d’Artru Consulting, près de Lyon.</p>
+          <p>Pendant plus de 20 ans, j’ai dirigé des agences et des équipes. Je sais ce qu’est une journée de patron&nbsp;: je ne vous parlerai pas comme un informaticien.</p>
+          <p>Ce que je vous installe, je m’en sers moi-même chaque jour. C’est de là que viennent mes « environ 2&nbsp;heures ».</p>
           <p class="small"><a href="https://www.linkedin.com/in/pierre-artru-4628a413/" rel="noopener">Mon profil LinkedIn</a></p>
         </div>
       </div>
@@ -468,40 +510,40 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
         <h2 id="questions">Vos questions</h2>
       </div>
       <details>
-        <summary>Combien de temps vais-je vraiment gagner ?</summary>
-        <p>Cela dépend de votre façon de travailler. Les études donnent des moyennes de 26 minutes à une heure par jour. Je gagne environ 2 heures, c'est mon estimation. Le jour 1, nous notons le temps que vous passez sur vos tâches, et le jour 30 nous comparons. Je ne vous promets pas un chiffre à l'avance.</p>
+        <summary>Combien de temps vais-je vraiment gagner&nbsp;?</summary>
+        <p>Cela dépend de votre façon de travailler. Les études donnent des moyennes de 26&nbsp;minutes à une heure par jour. Je gagne environ 2&nbsp;heures, c’est mon estimation. Le jour&nbsp;1, nous notons le temps que vous passez sur vos tâches, et le jour&nbsp;30 nous comparons. Je ne vous promets pas un chiffre à l’avance.</p>
       </details>
       <details>
-        <summary>Faut-il changer mes outils ?</summary>
-        <p>Non. J'installe l'assistant sur ce que vous utilisez déjà. Si vous n'avez pas de préférence, je vous conseille l'outil le plus simple pour votre cas.</p>
+        <summary>Faut-il changer mes outils&nbsp;?</summary>
+        <p>Non. J’installe l’assistant sur ce que vous utilisez déjà. Si vous n’avez pas de préférence, je vous conseille l’outil le plus simple pour votre cas.</p>
       </details>
       <details>
-        <summary>Et si je ne suis pas à l'aise avec l'informatique ?</summary>
-        <p>C'est pour vous que cette offre existe. Nous avançons à votre rythme, devant vos propres mails.</p>
+        <summary>Et si je ne suis pas à l’aise avec l’informatique&nbsp;?</summary>
+        <p>C’est pour vous que cette offre existe. Nous avançons à votre rythme, devant vos propres mails.</p>
       </details>
       <details>
-        <summary>L'assistant peut-il envoyer un mail sans moi ?</summary>
+        <summary>L’assistant peut-il envoyer un mail sans moi&nbsp;?</summary>
         <p>Non. Il prépare, vous relisez, vous validez. Un humain garde toujours la main.</p>
       </details>
       <details>
-        <summary>L'assistant remplace-t-il mon comptable ou mes équipes ?</summary>
-        <p>Non. Il prépare le travail répétitif : brouillons, relances, pièces classées, comptes rendus. Votre comptable et vos équipes gardent leurs rôles, et vous gardez les décisions.</p>
+        <summary>L’assistant remplace-t-il mon comptable ou mes équipes&nbsp;?</summary>
+        <p>Non. Il prépare le travail répétitif&nbsp;: brouillons, relances, pièces classées, comptes rendus. Votre comptable et vos équipes gardent leurs rôles, et vous gardez les décisions.</p>
       </details>
       <details>
-        <summary>Peut-on faire financer cette prestation par un OPCO ?</summary>
-        <p>Non. C'est du conseil et de l'installation, pas une action de formation : elle n'est pas prise en charge par les OPCO. Si vous cherchez une formation, parlons-en séparément.</p>
+        <summary>Peut-on faire financer cette prestation par un OPCO&nbsp;?</summary>
+        <p>Non. C’est du conseil et de l’installation, pas une action de formation&nbsp;: elle n’est pas prise en charge par les OPCO. Si vous cherchez une formation, parlons-en séparément.</p>
       </details>
       <details>
-        <summary>Où vont mes données ?</summary>
-        <p>L'assistant est hébergé en France. Vos données ne servent jamais à entraîner un modèle d'IA.</p>
+        <summary>Où vont mes données&nbsp;?</summary>
+        <p>L’assistant est hébergé en France. Vos données ne servent jamais à entraîner un modèle d’IA.</p>
       </details>
       <details>
-        <summary>Où cela se passe-t-il ?</summary>
+        <summary>Où cela se passe-t-il&nbsp;?</summary>
         <p>Chez vous, autour de Lyon, ou à distance.</p>
       </details>
       <details>
-        <summary>Que devient l'assistant après les 2 jours ?</summary>
-        <p>Il reste installé chez vous, et le code et les réglages vous appartiennent. Si vous voulez qu'il soit suivi dans la durée, c'est possible en option.</p>
+        <summary>Que devient l’assistant après les 2&nbsp;jours&nbsp;?</summary>
+        <p>Il reste installé chez vous, et le code et les réglages vous appartiennent. Si vous voulez qu’il soit suivi dans la durée, c’est possible en option.</p>
       </details>
     </div>
   </section>
@@ -510,7 +552,7 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
     <div class="wrap">
       <h2 id="fin">Voyons ce que ça changerait chez vous.</h2>
       <div class="btn-row">
-        <a class="btn" href="https://calendly.com/pierre-1qet/20-min-ia-avec-pack" rel="noopener">Voir une démo de 20 minutes</a>
+        <a class="btn" href="https://calendly.com/pierre-1qet/20-min-ia-avec-pack" rel="noopener">Voir une démo de 20&nbsp;minutes</a>
       </div>
     </div>
   </section>
@@ -519,21 +561,21 @@ footer .feedback{font-size:1.1rem;color:var(--ink);margin-bottom:18px}
 
 <footer>
   <div class="wrap">
-    <p class="feedback">Une phrase pas claire ? Dites-le-moi, je la change.</p>
+    <p class="feedback">Une phrase pas claire&nbsp;? Dites-le-moi, je la change.</p>
     <div class="foot-id">
       <img src="assets/logo-artru-consulting.png" alt="" width="239" height="88">
       <div>
-        <p><strong>Artru Consulting</strong>, SAS à associé unique au capital de 2 000 €<br>
-        6 rue Maxime Lalouette, 69410 Champagne-au-Mont-d'Or<br>
-        SIRET 979 223 013 00025, RCS Lyon 979 223 013<br>
+        <p><strong>Artru Consulting</strong>, SAS à associé unique au capital de 2&nbsp;000&nbsp;€<br>
+        6 rue Maxime Lalouette, 69410 Champagne-au-Mont-d’Or<br>
+        SIRET 979&nbsp;223 013&nbsp;00025, RCS Lyon 979&nbsp;223 013<br>
         <a href="mailto:pierre@artruconsulting.com">pierre@artruconsulting.com</a>, <a href="tel:+33610257418">06 10 25 74 18</a></p>
       </div>
     </div>
     <div class="of">
       <img src="assets/qualiopi-of.png" alt="Qualiopi, processus certifié, République française" width="255" height="83">
-      <p>Organisme de formation certifié Qualiopi pour les actions de formation. Déclaration d'activité n° 84 69 25063 69 auprès du préfet de la région Auvergne-Rhône-Alpes (cet enregistrement ne vaut pas agrément de l'État). Certification n° 25FOR01091.2. <a href="assets/certificat_qualiopi_25FOR01091.2.pdf">Voir le certificat</a>.</p>
+      <p>Organisme de formation certifié Qualiopi pour les actions de formation. Déclaration d’activité n°&nbsp;84 69&nbsp;25063 69 auprès du préfet de la région Auvergne-Rhône-Alpes (cet enregistrement ne vaut pas agrément de l’État). Certification n°&nbsp;25FOR01091.2. <a href="assets/certificat_qualiopi_25FOR01091.2.pdf">Voir le certificat</a>.</p>
     </div>
-    <p class="sources">Sources des chiffres d'études : <a href="https://www.gov.uk/government/news/landmark-government-trial-shows-ai-could-save-civil-servants-nearly-2-weeks-a-year">gouvernement britannique, essai Microsoft 365 Copilot (juin 2025)</a> ; <a href="https://www.asiae.co.kr/en/article/2025120909590916127">enquête OpenAI relayée par la presse (décembre 2025)</a> ; <a href="https://finyear.com/barometre-eti-2026-legere-reprise-des-carnets-de-commandes-ia-generative-en-forte-acceleration">Bpifrance Le Lab, baromètre des ETI (juin 2026)</a>. Gains déclarés par les participants, sur des organisations et des outils différents des vôtres : ce sont des repères, pas des promesses.</p>
+    <p class="sources">Sources des chiffres d’études&nbsp;: <a href="https://www.gov.uk/government/news/landmark-government-trial-shows-ai-could-save-civil-servants-nearly-2-weeks-a-year">gouvernement britannique, essai Microsoft 365 Copilot (juin 2025)</a>&nbsp;; <a href="https://www.asiae.co.kr/en/article/2025120909590916127">enquête OpenAI relayée par la presse (décembre 2025)</a>&nbsp;; <a href="https://finyear.com/barometre-eti-2026-legere-reprise-des-carnets-de-commandes-ia-generative-en-forte-acceleration">Bpifrance Le Lab, baromètre des ETI (juin 2026)</a>. Gains déclarés par les participants, sur des organisations et des outils différents des vôtres&nbsp;: ce sont des repères, pas des promesses.</p>
     <p class="legal-links"><a href="mentions-legales/">Mentions légales</a> · <a href="confidentialite/">Politique de confidentialité</a></p>
   </div>
 </footer>
